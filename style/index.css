@@ -62,7 +62,29 @@ body {
     animation: background-gradient 15s infinite; */
 }
 
+#ambient-background-root,
+.ambient-background-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 18% 28%, rgba(12, 125, 165, 0.18), transparent 34%),
+        radial-gradient(ellipse at 78% 36%, rgba(49, 55, 190, 0.2), transparent 38%),
+        radial-gradient(ellipse at 58% 82%, rgba(105, 34, 157, 0.18), transparent 36%),
+        #0d0822;
+}
+
+#ambient-background-root canvas {
+    display: block;
+}
+
 .wrapper {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
 

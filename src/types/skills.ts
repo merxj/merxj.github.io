@@ -4,6 +4,7 @@ export type Skill = {
   name: string;
   mark: string;
   accent: string;
+  assetPath?: string;
   tileColor?: string;
 };
 

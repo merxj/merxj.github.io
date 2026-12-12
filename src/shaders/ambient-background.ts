@@ -46,7 +46,7 @@ export const AMBIENT_FRAGMENT_SHADER = `
     float pane = smoothstep(0.0, 0.8, sin((uv.x + uv.y * 0.42) * 8.0 + time * 1.8));
     color += vec3(0.08, 0.16, 0.24) * pane * 0.035;
 
-    float vignette = smoothstep(1.05, 0.18, distance(vUv, vec2(0.5)));
+    float vignette = 1.0 - smoothstep(0.18, 1.05, distance(vUv, vec2(0.5)));
     color *= 0.72 + vignette * 0.28;
     color += (grain(vUv * 1400.0) - 0.5) * 0.012;
 

@@ -4,24 +4,14 @@ const HeroScene = lazy(() => import("./HeroScene"));
 
 const HeroSceneLoader = () => {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-  const [active, setActive] = useState(false);
+  const [active, setActive] = useState(true);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return undefined;
-
-    if (!("IntersectionObserver" in window)) {
-      setMounted(true);
-      setActive(true);
-      return undefined;
-    }
+    if (!host || !("IntersectionObserver" in window)) return undefined;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setMounted(true);
-        setActive(entry.isIntersecting);
-      },
+      ([entry]) => setActive(entry.isIntersecting),
       { rootMargin: "160px" },
     );
 
@@ -31,11 +21,9 @@ const HeroSceneLoader = () => {
 
   return (
     <div ref={hostRef} className="hero-scene-host" aria-hidden="true">
-      {mounted && (
-        <Suspense fallback={null}>
-          <HeroScene active={active} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <HeroScene active={active} />
+      </Suspense>
     </div>
   );
 };

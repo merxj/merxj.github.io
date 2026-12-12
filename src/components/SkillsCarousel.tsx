@@ -25,13 +25,6 @@ const SkillsCarousel = ({ active }: SkillsCarouselProps) => {
   const lastPointerTimeRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const motion = useRef<SkillsMotionRefs>({
-    rotation: rotationRef,
-    velocity: velocityRef,
-    dragging: draggingRef,
-    reducedMotion: reducedMotionRef,
-  }).current;
-
   const handleActiveChange = useCallback((index: number): void => {
     setActiveIndex(index);
   }, []);
@@ -118,6 +111,13 @@ const SkillsCarousel = ({ active }: SkillsCarouselProps) => {
       event.preventDefault();
       rotate(1);
     }
+  };
+
+  const motion: SkillsMotionRefs = {
+    rotation: rotationRef,
+    velocity: velocityRef,
+    dragging: draggingRef,
+    reducedMotion: reducedMotionRef,
   };
 
   return (

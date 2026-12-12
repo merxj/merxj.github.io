@@ -12,7 +12,12 @@ type SkillCardProps = {
   motion: SkillsMotionRefs;
 };
 
-const SkillCard = ({ skill, index, count, motion }: SkillCardProps) => {
+const SkillCard = ({
+  skill,
+  index,
+  count,
+  motion,
+}: SkillCardProps) => {
   const groupRef = useRef<Group>(null);
   const glassRef = useRef<MeshPhysicalMaterial>(null);
   const artworkTexture = useMemo(() => createSkillArtworkTexture(skill), [skill]);

@@ -72,6 +72,14 @@ const SkillCard = ({ skill, index, count, motion }: SkillCardProps) => {
           emissiveIntensity={0.16}
         />
       </mesh>
+      <mesh position={[0, 0.16, 0.052]}>
+        <planeGeometry args={[0.8, 0.8]} />
+        <meshBasicMaterial
+          color={skill.tileColor ?? "#172238"}
+          transparent={!skill.tileColor}
+          opacity={skill.tileColor ? 1 : 0.72}
+        />
+      </mesh>
       <mesh position={[0, 0.16, 0.065]}>
         <planeGeometry args={[0.72, 0.72]} />
         <meshBasicMaterial

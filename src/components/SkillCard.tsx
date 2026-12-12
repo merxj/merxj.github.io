@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Edges } from "@react-three/drei";
 import type { Group, MeshPhysicalMaterial } from "three";
 import type { Skill, SkillsMotionRefs } from "../types/skills";
 import { createSkillArtworkTexture } from "../utils/create-skill-artwork-texture";
@@ -68,7 +67,6 @@ const SkillCard = ({ skill, index, count, motion }: SkillCardProps) => {
           emissive={skill.accent}
           emissiveIntensity={0.08}
         />
-        <Edges scale={1.008} threshold={15} color={skill.accent} />
       </mesh>
 
       <mesh position={[0, 0.12, 0.058]}>
@@ -81,6 +79,11 @@ const SkillCard = ({ skill, index, count, motion }: SkillCardProps) => {
         <meshBasicMaterial map={labelTexture} transparent toneMapped={false} />
       </mesh>
 
+      <mesh position={[0, 0.12, 0.067]}>
+        <planeGeometry args={[1.3, 1.3]} />
+        <meshBasicMaterial color="#b9eaff" wireframe transparent opacity={0.045} />
+      </mesh>
+
       <mesh position={[0, -0.49, 0.07]}>
         <boxGeometry args={[0.78, 0.012, 0.008]} />
         <meshBasicMaterial color={skill.accent} transparent opacity={0.9} />
@@ -89,6 +92,23 @@ const SkillCard = ({ skill, index, count, motion }: SkillCardProps) => {
       <mesh position={[0.72, 0.88, 0.06]}>
         <sphereGeometry args={[0.035, 12, 12]} />
         <meshBasicMaterial color={skill.accent} toneMapped={false} />
+      </mesh>
+
+      <mesh position={[0, 0.99, 0.02]}>
+        <boxGeometry args={[1.42, 0.012, 0.012]} />
+        <meshBasicMaterial color={skill.accent} transparent opacity={0.72} />
+      </mesh>
+      <mesh position={[0, -0.99, 0.02]}>
+        <boxGeometry args={[1.42, 0.012, 0.012]} />
+        <meshBasicMaterial color={skill.accent} transparent opacity={0.36} />
+      </mesh>
+      <mesh position={[-0.86, 0, 0.02]}>
+        <boxGeometry args={[0.012, 1.62, 0.012]} />
+        <meshBasicMaterial color={skill.accent} transparent opacity={0.5} />
+      </mesh>
+      <mesh position={[0.86, 0, 0.02]}>
+        <boxGeometry args={[0.012, 1.62, 0.012]} />
+        <meshBasicMaterial color={skill.accent} transparent opacity={0.5} />
       </mesh>
     </group>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ShaderMaterial, Vector2 } from "three";
+import { Vector2 } from "three";
+import type { ShaderMaterial } from "three";
 import {
   AMBIENT_FRAGMENT_SHADER,
   AMBIENT_VERTEX_SHADER,

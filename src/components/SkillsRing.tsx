@@ -10,7 +10,11 @@ type SkillsRingProps = {
   onActiveChange: (index: number) => void;
 };
 
-const SkillsRing = ({ skills, motion, onActiveChange }: SkillsRingProps) => {
+const SkillsRing = ({
+  skills,
+  motion,
+  onActiveChange,
+}: SkillsRingProps) => {
   const lastActiveIndex = useRef(-1);
 
   useFrame((_, delta) => {

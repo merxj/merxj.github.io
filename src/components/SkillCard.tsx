@@ -4,6 +4,7 @@ import type { Group, MeshPhysicalMaterial } from "three";
 import type { Skill, SkillsMotionRefs } from "../types/skills";
 import { createSkillArtworkTexture } from "../utils/create-skill-artwork-texture";
 import { createSkillLabelTexture } from "../utils/create-skill-label-texture";
+import SkillLogo from "./SkillLogo";
 
 type SkillCardProps = {
   skill: Skill;
@@ -83,6 +84,8 @@ const SkillCard = ({
         <planeGeometry args={[1.38, 0.25]} />
         <meshBasicMaterial map={labelTexture} transparent toneMapped={false} />
       </mesh>
+
+      {skill.assetPath && <SkillLogo assetPath={skill.assetPath} />}
 
       <mesh position={[0, 0.12, 0.067]}>
         <planeGeometry args={[1.3, 1.3]} />

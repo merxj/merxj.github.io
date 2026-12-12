@@ -69,5 +69,7 @@ Art direction: cyberpunk brutalism, restrained glassmorphism, atmospheric Three.
 ## Progress log
 
 ### 2026-12-13
-- Created this implementation checklist after inspecting the current `dev` branch.
-- No overhaul tasks are marked complete yet; implementation and verification are still pending.
+- Added the staged implementation checklist after inspecting the current `dev` branch.
+- Implemented the first shader-driven ambient background layer with pointer response, viewport sizing, a CSS fallback, and a low-power render profile. Browser verification is pending.
+- Replaced the three legacy DOM skill rings with a lazy-loaded React Three Fiber elliptical carousel. Preserved all 21 existing skill icons, added labels, drag inertia, arrow-key navigation, accessible controls, and reduced-motion behavior. Browser and build verification are pending.
+- The hero model, project presentation, navigation, and contact section have not been redesigned yet.

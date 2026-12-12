@@ -25,29 +25,39 @@ export const AMBIENT_FRAGMENT_SHADER = `
 
   void main() {
     vec2 uv = vUv;
-    float time = uTime * 0.055;
-    vec2 pointer = uPointer * 0.035;
+    float time = uTime * 0.12;
+    vec2 pointer = uPointer * 0.045;
 
-    float drift = sin(time) * 0.035;
-    uv.x += sin(uv.y * 5.0 + time) * 0.008 + pointer.x;
-    uv.y += cos(uv.x * 4.0 - time) * 0.008 + pointer.y;
+    float driftX = sin(time * 0.7) * 0.105;
+    float driftY = cos(time * 0.55) * 0.085;
+    float wave = sin(uv.y * 6.0 + time) * 0.014;
+    uv.x += wave + pointer.x;
+    uv.y += cos(uv.x * 5.0 - time * 0.8) * 0.012 + pointer.y;
 
-    vec3 color = vec3(0.012, 0.016, 0.045);
-    float cyan = lightField(uv, vec2(0.18 + drift, 0.28 + cos(time) * 0.06), 0.075);
-    float blue = lightField(uv, vec2(0.78, 0.34 + sin(time * 0.8) * 0.08), 0.12);
-    float violet = lightField(uv, vec2(0.56 + cos(time * 0.7) * 0.09, 0.78), 0.095);
-    float magenta = lightField(uv, vec2(0.92 + sin(time * 0.5) * 0.04, 0.86), 0.055);
+    vec3 color = vec3(0.008, 0.012, 0.032);
 
-    color += vec3(0.02, 0.72, 0.86) * cyan * 0.72;
-    color += vec3(0.12, 0.22, 0.95) * blue * 0.62;
-    color += vec3(0.43, 0.12, 0.92) * violet * 0.58;
-    color += vec3(0.92, 0.08, 0.52) * magenta * 0.42;
+    // Keep the original ambient-orb composition while allowing each field to drift independently.
+    float cyan = lightField(uv, vec2(0.30 + driftX, 0.75 + driftY), 0.115);
+    float blue = lightField(uv, vec2(0.50 - driftY * 0.8, 0.55 + sin(time * 0.8) * 0.12), 0.145);
+    float violet = lightField(uv, vec2(-0.02 + cos(time * 0.45) * 0.08, 0.40 + driftY), 0.19);
+    float magenta = lightField(uv, vec2(0.70 + sin(time * 0.52) * 0.11, 0.85 - driftX * 0.35), 0.125);
+    float cyanRim = lightField(uv, vec2(0.82 + cos(time * 0.4) * 0.1, 0.18 + sin(time * 0.62) * 0.09), 0.075);
 
-    float pane = smoothstep(0.0, 0.8, sin((uv.x + uv.y * 0.42) * 8.0 + time * 1.8));
-    color += vec3(0.08, 0.16, 0.24) * pane * 0.035;
+    color += vec3(0.02, 0.72, 0.86) * cyan * 0.9;
+    color += vec3(0.12, 0.22, 0.95) * blue * 0.78;
+    color += vec3(0.43, 0.12, 0.92) * violet * 0.7;
+    color += vec3(0.92, 0.08, 0.52) * magenta * 0.66;
+    color += vec3(0.06, 0.68, 0.82) * cyanRim * 0.48;
+
+    float refraction = sin((uv.x * 7.0 + uv.y * 4.0) + time * 1.35) * 0.5 + 0.5;
+    float pane = smoothstep(0.18, 0.94, refraction);
+    color += vec3(0.16, 0.3, 0.46) * pane * 0.055;
+
+    float caustic = pow(max(0.0, sin((uv.x - uv.y) * 13.0 + time * 1.7)), 18.0);
+    color += vec3(0.2, 0.55, 0.82) * caustic * 0.12;
 
     float vignette = 1.0 - smoothstep(0.18, 1.05, distance(vUv, vec2(0.5)));
-    color *= 0.72 + vignette * 0.28;
+    color *= 0.68 + vignette * 0.32;
     color += (grain(vUv * 1400.0) - 0.5) * 0.012;
 
     gl_FragColor = vec4(color, 1.0);

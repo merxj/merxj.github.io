@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import type { Group } from "three";
 import type { Skill, SkillsMotionRefs } from "../types/skills";
 import SkillCard from "./SkillCard";
 
@@ -15,7 +14,12 @@ const SkillsRing = ({ skills, motion, onActiveChange }: SkillsRingProps) => {
 
   useFrame((_, delta) => {
     if (!motion.dragging.current) {
-      motion.rotation.current += (0.075 + motion.velocity.current) * delta;
+      if (!motion.reducedMotion.current) {
+        motion.rotation.current += (0.075 + motion.velocity.current) * delta;
+      } else {
+        motion.velocity.current = 0;
+      }
+
       motion.velocity.current *= Math.exp(-3.4 * delta);
     }
 

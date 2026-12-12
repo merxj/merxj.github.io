@@ -44,7 +44,7 @@ const SkillCard = ({
       Math.sin(angle * 2) * 0.2,
       depth * radius * 0.34,
     );
-    group.rotation.y = angle + Math.PI;
+    group.rotation.y = angle;
     group.rotation.x = Math.sin(angle * 2) * 0.035;
     group.scale.setScalar(0.76 + emphasis * 0.28);
 

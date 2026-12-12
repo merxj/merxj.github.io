@@ -37,12 +37,9 @@ const AmbientPlane = () => {
 
   useFrame((_, delta) => {
     const material = materialRef.current;
-    if (!material || document.hidden) return;
+    if (!material || document.hidden || !motionRef.current) return;
 
-    if (motionRef.current) {
-      material.uniforms.uTime.value += delta;
-    }
-
+    material.uniforms.uTime.value += delta;
     const pointer = material.uniforms.uPointer.value as Vector2;
     pointer.lerp(pointerRef.current, Math.min(delta * 1.8, 1));
   });

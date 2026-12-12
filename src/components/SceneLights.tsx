@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { DirectionalLight } from "three";
 import { LIGHT_ORBIT_RADIUS, LIGHT_ORBIT_SPEED } from "../utils/scene.constants";
@@ -7,8 +7,25 @@ const SceneLights = () => {
   const pinkLightRef = useRef<DirectionalLight>(null);
   const blueLightRef = useRef<DirectionalLight>(null);
   const angleRef = useRef(0);
+  const motionEnabledRef = useRef(true);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = (): void => {
+      motionEnabledRef.current = !mediaQuery.matches;
+    };
+
+    updateMotionPreference();
+    mediaQuery.addEventListener("change", updateMotionPreference);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateMotionPreference);
+    };
+  }, []);
 
   useFrame((_, delta) => {
+    if (!motionEnabledRef.current || document.hidden) return;
+
     angleRef.current += LIGHT_ORBIT_SPEED * delta;
 
     const angle = angleRef.current;

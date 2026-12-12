@@ -1,0 +1,54 @@
+{
+  "extends": [
+    "stylelint-config-standard-scss"
+  ],
+  "plugins": [
+    "@stylistic/stylelint-plugin"
+  ],
+  "rules": {
+    "color-no-invalid-hex": true,
+    "font-family-no-duplicate-names": true,
+    "unit-allowed-list": [
+      "em",
+      "rem",
+      "px",
+      "%",
+      "s"
+    ],
+    "selector-class-pattern": "^[a-z][a-z0-9-]+$",
+    "function-name-case": null,
+    "@stylistic/function-max-empty-lines": 1,
+    "@stylistic/value-list-max-empty-lines": 0,
+    "@stylistic/declaration-block-semicolon-newline-after": "always",
+    "@stylistic/block-closing-brace-empty-line-before": "never",
+    "@stylistic/block-closing-brace-newline-after": "always",
+    "@stylistic/block-opening-brace-newline-after": "always",
+    "@stylistic/block-opening-brace-space-before": "always",
+    "@stylistic/selector-combinator-space-before": "always",
+    "@stylistic/selector-combinator-space-after": "always",
+    "@stylistic/selector-list-comma-space-after": "always",
+    "@stylistic/selector-list-comma-space-before": "never",
+    "rule-empty-line-before": [
+      "always-multi-line",
+      {
+        "except": [
+          "first-nested"
+        ],
+        "ignore": [
+          "after-comment"
+        ]
+      }
+    ],
+    "at-rule-no-unknown": null,
+    "scss/at-rule-no-unknown": true,
+    "declaration-block-no-duplicate-properties": true,
+    "no-descending-specificity": true,
+    "block-no-empty": true,
+    "selector-max-id": 0,
+    "selector-max-class": 3,
+    "@stylistic/max-empty-lines": 1,
+    "@stylistic/indentation": 2,
+    "color-named": "never",
+    "color-hex-length": "short"
+  }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ShaderMaterial, Vector2 } from "three";
 import {
   AMBIENT_FRAGMENT_SHADER,
@@ -8,6 +8,7 @@ import {
 
 const AmbientPlane = () => {
   const materialRef = useRef<ShaderMaterial>(null);
+  const { viewport } = useThree();
   const pointerRef = useRef(new Vector2(0, 0));
   const motionRef = useRef(true);
 
@@ -47,7 +48,7 @@ const AmbientPlane = () => {
 
   return (
     <mesh frustumCulled={false}>
-      <planeGeometry args={[2, 2]} />
+      <planeGeometry args={[viewport.width, viewport.height]} />
       <shaderMaterial
         ref={materialRef}
         vertexShader={AMBIENT_VERTEX_SHADER}

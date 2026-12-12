@@ -4,24 +4,14 @@ const SkillsCarousel = lazy(() => import("./SkillsCarousel"));
 
 const SkillsCarouselLoader = () => {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-  const [active, setActive] = useState(false);
+  const [active, setActive] = useState(true);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return undefined;
-
-    if (!("IntersectionObserver" in window)) {
-      setMounted(true);
-      setActive(true);
-      return undefined;
-    }
+    if (!host || !("IntersectionObserver" in window)) return undefined;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setMounted(true);
-        setActive(entry.isIntersecting);
-      },
+      ([entry]) => setActive(entry.isIntersecting),
       { rootMargin: "180px" },
     );
 
@@ -31,11 +21,9 @@ const SkillsCarouselLoader = () => {
 
   return (
     <div ref={hostRef} className="skills-carousel-loader">
-      {mounted && (
-        <Suspense fallback={<div className="skills-loading">INITIALIZING SKILL MATRIX</div>}>
-          <SkillsCarousel active={active} />
-        </Suspense>
-      )}
+      <Suspense fallback={<div className="skills-loading">INITIALIZING SKILL MATRIX</div>}>
+        <SkillsCarousel active={active} />
+      </Suspense>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability */
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Skill, SkillsMotionRefs } from "../types/skills";
@@ -13,14 +14,16 @@ const SkillsRing = ({ skills, motion, onActiveChange }: SkillsRingProps) => {
   const lastActiveIndex = useRef(-1);
 
   useFrame((_, delta) => {
+    const frameDelta = Math.min(delta, 0.05);
+
     if (!motion.dragging.current) {
       if (!motion.reducedMotion.current) {
-        motion.rotation.current += (0.075 + motion.velocity.current) * delta;
+        motion.rotation.current += (0.24 + motion.velocity.current) * frameDelta;
       } else {
         motion.velocity.current = 0;
       }
 
-      motion.velocity.current *= Math.exp(-3.4 * delta);
+      motion.velocity.current *= Math.exp(-3.4 * frameDelta);
     }
 
     const step = (Math.PI * 2) / skills.length;

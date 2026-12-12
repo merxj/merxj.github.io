@@ -3,6 +3,7 @@ import type { MutableRefObject } from "react";
 export type Skill = {
   name: string;
   icon: string;
+  tileColor?: string;
 };
 
 export type SkillsMotionRefs = {

@@ -11,7 +11,11 @@ import { SKILLS } from "../data/skills";
 import type { SkillsMotionRefs } from "../types/skills";
 import SkillsRing from "./SkillsRing";
 
-const SkillsCarousel = () => {
+type SkillsCarouselProps = {
+  active: boolean;
+};
+
+const SkillsCarousel = ({ active }: SkillsCarouselProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(0);
   const velocityRef = useRef(0);
@@ -130,6 +134,7 @@ const SkillsCarousel = () => {
           <Canvas
             camera={{ position: [0, 0, 10], fov: 42 }}
             dpr={[1, 1.4]}
+            frameloop={active ? "always" : "demand"}
             gl={{
               alpha: true,
               antialias: true,

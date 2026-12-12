@@ -1,8 +1,14 @@
 import { createRoot } from "react-dom/client";
+import AmbientBackgroundLayer from "./components/AmbientBackgroundLayer";
 import HeroSceneLoader from "./HeroSceneLoader";
 
-const mount = document.getElementById("hero-scene-root");
+const backgroundMount = document.getElementById("ambient-background-root");
+const heroMount = document.getElementById("hero-scene-root");
 
-if (mount) {
-  createRoot(mount).render(<HeroSceneLoader />);
+if (backgroundMount) {
+  createRoot(backgroundMount).render(<AmbientBackgroundLayer />);
+}
+
+if (heroMount) {
+  createRoot(heroMount).render(<HeroSceneLoader />);
 }

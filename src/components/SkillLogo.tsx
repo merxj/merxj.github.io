@@ -1,6 +1,5 @@
-import { useEffect } from "react";
 import { useLoader } from "@react-three/fiber";
-import { SRGBColorSpace, TextureLoader } from "three";
+import { TextureLoader } from "three";
 
 type SkillLogoProps = {
   assetPath: string;
@@ -8,11 +7,6 @@ type SkillLogoProps = {
 
 const SkillLogo = ({ assetPath }: SkillLogoProps) => {
   const texture = useLoader(TextureLoader, assetPath);
-
-  useEffect(() => {
-    texture.colorSpace = SRGBColorSpace;
-    texture.needsUpdate = true;
-  }, [texture]);
 
   return (
     <mesh position={[0, 0.12, 0.074]}>

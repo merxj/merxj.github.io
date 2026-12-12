@@ -1,11 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
-import {
-  Group,
-  MeshPhysicalMaterial,
-  SRGBColorSpace,
-  TextureLoader,
-} from "three";
+import { SRGBColorSpace, TextureLoader } from "three";
+import type { Group, MeshPhysicalMaterial } from "three";
 import type { Skill, SkillsMotionRefs } from "../types/skills";
 import { createSkillLabelTexture } from "../utils/create-skill-label-texture";
 

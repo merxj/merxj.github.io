@@ -33,7 +33,7 @@ const AmbientPlane = () => {
     };
   }, []);
 
-  useFrame(({ clock }, delta) => {
+  useFrame((_, delta) => {
     const material = materialRef.current;
     if (!material || document.hidden) return;
 

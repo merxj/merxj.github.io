@@ -2,7 +2,8 @@ import type { MutableRefObject } from "react";
 
 export type Skill = {
   name: string;
-  icon: string;
+  mark: string;
+  accent: string;
   tileColor?: string;
 };
 
